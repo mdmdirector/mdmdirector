@@ -14,7 +14,7 @@ RUN make
 
 FROM alpine:latest
 
-RUN apk --update add ca-certificates
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates
 
 COPY --from=builder /go/src/github.com/mdmdirector/mdmdirector/build/linux/mdmdirector /usr/bin/mdmdirector
 
